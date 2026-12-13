@@ -24,13 +24,15 @@
   }
   function friends(dt,time,initial) {
     if(visit && time-visit.at>1.92)visit=null
+    // Face phantab during a visit so the rainbow trails away from both faces.
+    actors[1].button.classList.toggle('visiting',!!visit)
     for(const [i,actor] of actors.entries()){
       let [x,y]=home(i,elapsed)
       if(visit){
         const age=time-visit.at
         const side=i?1:-1
         const hop=Math.sin(Math.PI*limit(age/.63,0,1))
-        x=visit.x+side*(23+hop*20)
+        x=visit.x+side*(27+hop*20)
         y=visit.y-16+side*hop*38+Math.sin(age*7+side)*3
       }
       if(initial){
@@ -66,7 +68,7 @@
     const bounds=world.getBoundingClientRect()
     const x=event.clientX-bounds.left,y=event.clientY-bounds.top,time=now()
     stars.burst(x,y,time)
-    visit={x:limit(x,56,w-56),y:limit(y,85,h-85),at:time,met:false}
+    visit={x:limit(x,56,w-82),y:limit(y,85,h-85),at:time,met:false}
   })
   function schedule(){
     if(running && !frame && visible && !document.hidden)frame=requestAnimationFrame(tick)
