@@ -112,7 +112,6 @@ dialog .social{padding:8px 0 12px}
 #essay .prose a:not([download]){color:#ffcd9f}
 #essay .prose a:not([download]):hover{color:#fff3db}
 #essay :is(.lab,aside){box-shadow:inset 0 1px 0 #acbdff24}
-#essay .advance button:hover{color:var(--apricot);background:none}
 #essay .switches [hidden]{display:none}
 dialog{color:var(--cream);background:linear-gradient(155deg,#23294c,#151b37 62%,#121730);border:1px solid #8998e04d;box-shadow:0 30px 90px #0304199c,inset 0 1px #e3ddff16;scrollbar-width:thin;scrollbar-color:#697297 transparent}
 dialog::backdrop{background:#05072080;backdrop-filter:blur(4px)}

@@ -83,28 +83,63 @@
       <p>There’s a limit to what a script can tell me. It can count tests and look for a new skip. It can’t tell me the test still means something. That’s why I want to see what happens when the code is wrong on purpose.</p>
 
       <section class="lab" id="experiment" aria-labelledby="lab-title">
-        <div class="label">Your turn · 20 real pull requests</div>
-        <h2 id="lab-title">Would you let this merge?</h2>
-        <p>Imagine the tests pass and the reviewer’s happy. Would you let the factory make this change while you’re asleep?</p>
+        <div class="label"><i></i> phantab · 20 real pull requests</div>
+        <h2 id="lab-title">How far out of the loop would you go?</h2>
+        <p>Assume all 20 pass their tests and a second agent approves them. Pick a set of rules.</p>
         <div id="controls" hidden>
-          <div id="case" role="group" aria-labelledby="case-name">
-            <div class="case-top"><b id="position"></b><a id="source"></a></div>
-            <h3 id="case-name" tabindex="-1"></h3>
-            <p id="proposal"></p>
-            <div class="choices">
-              <button type="button" id="allow" aria-pressed="false">Let it merge</button>
-              <button type="button" id="hold" aria-pressed="false">Wait for me</button>
-            </div>
+          <div class="policies" role="group" aria-label="Auto-merge rules, from most to least restrictive">
+            <button type="button" aria-pressed="false">Strict</button>
+            <button type="button" aria-pressed="true">My rules</button>
+            <button type="button" aria-pressed="false">Looser</button>
+            <button type="button" aria-pressed="false">Checks only</button>
           </div>
-          <div id="verdict" aria-live="polite" aria-atomic="true"></div>
-          <div class="advance"><button type="button" id="previous">← Back</button><button type="button" id="next">Next change →</button></div>
-          <details id="record"><summary>Compare all 20</summary><p id="totals"></p>
-            <table><thead><tr><th>Change</th><th>You</th><th>First rules</th><th>Revised</th></tr></thead><tbody id="results"></tbody></table>
-            <button type="button" id="reset">Start over</button>
+          <div class="replay" aria-live="polite" aria-atomic="true">
+            <div class="mill">
+              <svg viewBox="0 0 300 92" aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="dusk" x2="0" y2="1">
+                    <stop stop-color="#111535"/><stop offset=".49" stop-color="#4f477f"/>
+                    <stop offset=".76" stop-color="#ee9079"/><stop offset="1" stop-color="#141834"/>
+                  </linearGradient>
+                  <linearGradient id="shade"><stop stop-color="#10142f"/><stop offset=".32" stop-color="#111531" stop-opacity=".92"/><stop offset=".66" stop-color="#111531" stop-opacity="0"/></linearGradient>
+                  <g id="pine" fill="#10142f"><path d="M0 0h1v3h1v3h1v2H2v2h2v3h1v2H3v2h2v2h1v2H-5v-2h1v-2h2v-2h-2v-2h1v-3h2V8h-1V6h1V3h1z"/></g>
+                </defs>
+                <path fill="url(#dusk)" d="M0 0h300v92H0z"/>
+                <path fill="#d6c6ff" d="M37 8h1v1h-1zM110 26h1v1h-1zM85 12h1v1h-1zM147 6h1v1h-1zM211 16h1v1h-1zM192 7h1v1h-1zM129 17h1v1h-1zM150 28h1v1h-1zM285 7h1v1h-1zM172 18h1v1h-1zM263 23h1v1h-1zM117 9h1v1h-1zM236 9h1v1h-1zM292 27h1v1h-1z"/>
+                <path fill="#ffebbc" d="M156 11h1v5h-1zM154 13h5v1h-5zM245 21h1v3h-1zM244 22h3v1h-3zM264 8h2v5h2v3h2v1h4v-1h2v2h-2v2h-8v-1h-2v-2h-2v-2h-1v-5h2V9h1z"/>
+                <path fill="#e192a4" opacity=".38" d="M115 41h47v1h-47zM124 39h12v2h-12zM251 31h35v1h-35zM270 29h9v2h-9zM271 36h29v2h-29zM178 24h24v1h-24z"/>
+                <path fill="#3b355d" d="M0 57h99v-5h20v-3h10v3h8v2h25v8h98V50h19v-4h11v-3h10v45H0z"/>
+                <path fill="#242348" d="M0 67h106v-5h11v-4h8v-3h9v4h9v3h28v-4h106v-5h12v-3h11v39H0z"/>
+                <path fill="url(#shade)" d="M0 0h300v92H0z"/>
+                <g opacity=".46" fill="#9994c4">
+                  <path d="M198 19v-4h-6v-2h-8v-2h-5V8h3V6h9v3h5v2h4v3h2v5zM178 9h-6V7h-3V4h7v2h2z"/>
+                  <path d="M220 28v-3h-5v-2h-5v-4h8v2h4v3h2v4z"/>
+                </g>
+                <g fill="#171834">
+                  <path d="M196 20h8v23h-8zM194 18h12v3h-12zM218 29h8V49h-8zM216 27h12v3h-12z"/>
+                  <path d="M141 79V47h7v-3h7v-3h7v-3h7v-3h9v12h7v-3h7v-3h7v-3h7v-3h9v12h7v-3h7v-3h7v-3h7v-3h9v11h11v4h8v29z"/>
+                </g>
+                <path fill="#ac5d5a" d="M197 21h2v16h-2zM219 30h2V47h-2zM143 49h119v2H143zM143 51h2v25h-2zM260 51h3v25h-3z"/>
+                <path fill="#ffa065" d="M195 18h10v1h-10zM217 27h10v1h-10zM148 47h8v-3h7v-3h7v-3h5v2h-4v3h-7v3h-7v2h-9zM185 47h8v-3h7v-3h7v-3h5v2h-4v3h-7v3h-7v2h-9zM222 47h8v-3h7v-3h7v-3h5v2h-4v3h-7v3h-7v2h-9z"/>
+                <path fill="#0d112b" d="M145 52h115v25H145zM100 77h200v15H100z"/>
+                <g id="windows"></g>
+                <use href="#pine" x="120" y="59"/><use href="#pine" x="135" y="52"/><use href="#pine" x="129" y="62"/>
+                <use href="#pine" x="276" y="58"/><use href="#pine" x="286" y="50"/><use href="#pine" x="294" y="61"/>
+                <path fill="#10142f" d="M0 80h122v-5h15v-4h3v7h134v-5h9v-7h7v-3h10v29H0z"/>
+                <path fill="#373467" d="M141 81h35v1h-35zM200 80h67v1h-67zM168 84h22v1h-22zM223 85h12v1h-12zM129 87h17v1h-17zM254 87h21v1h-21zM185 89h32v1h-32z"/>
+              </svg>
+              <div class="tally"><div><b id="pass-count"></b> of 20</div>would auto-merge</div>
+            </div>
+            <div class="rule-note"><b id="rule-name"></b> <span id="rule-text"></span></div>
+          </div>
+          <details id="record">
+            <summary>See all 20 pull requests</summary>
+            <p>These are the same 20 phantab changes I checked in December 2026. Strict and My rules show what my first two sets of rules allowed. The other two are experiments.</p>
+            <p>In a real run, a failed check can still stop a merge. That happened on <a href="https://github.com/Mmore35/phantab/pull/76">#76</a>.</p>
+            <ul id="results"></ul>
           </details>
-          <small>These are historical changes. “Pass” means the change itself cleared the rules. It still needs passing tests and a clean review. Nothing here touches GitHub.</small>
         </div>
-        <noscript>My original rules held all 20. The revised rules let seven through, including <a href="https://github.com/Mmore35/phantab/pull/76">the cleanup fix</a>. They held <a href="https://github.com/Mmore35/phantab/pull/74">the release</a>. Turn on JavaScript to try the decisions.</noscript>
+        <noscript>My first rules let none through. The revised rules let seven through. Protecting only specific files would let 12 through. Relying on tests and agent review alone would let all 20 through under that assumption.</noscript>
       </section>
 
       <h2>Three more times it merged without me</h2>
