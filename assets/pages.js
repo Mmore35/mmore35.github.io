@@ -4,6 +4,8 @@
   const sound=document.getElementById('sound')
   const music=createLullaby(sound)
   document.addEventListener('visibilitychange',()=>music.foreground(!document.hidden))
+  window.addEventListener('leavevalley',()=>music.foreground(false))
+  window.addEventListener('pageshow',()=>music.foreground(!document.hidden))
   if(location.protocol==='file:')return
   let page=document.body.firstElementChild
   const views=new Map([[page.id,{page,head:document.head.cloneNode(true)}]])

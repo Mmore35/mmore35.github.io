@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-2 -2 68 68" fill="#00362f">
+<style>
+#flight:target .body{animation:float 2.6s ease-in-out infinite}
+#flight:target .eyes{animation:blink 4.3s infinite;transform-origin:22px 26px}
+#flight:target .paw{animation:tap 1.7s ease-in-out infinite;transform-origin:44px 46px}
+#flight:target .tail{animation:wave 1.5s ease-in-out infinite}
+#flight:target .glint{animation:glow 2.6s ease-in-out infinite;transform-origin:50px 10px}
+@keyframes float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@keyframes blink{0%,39%,44%,100%{transform:scaleY(1)}41%,42%{transform:scaleY(.08)}}
+@keyframes tap{0%,35%,62%,100%{transform:none}48%{transform:translateY(-4px) rotate(12deg)}}
+@keyframes wave{50%{d:path("M5 45C7 26 12 8 25 8C38 8 43 33 61 12Q61 32 42 36Q46 44 33 47L6 54Z")}}
+@keyframes glow{0%,80%,100%{transform:scale(.15);opacity:0}34%{transform:scale(1);opacity:1}}
+</style>
+<g id="flight">
+<path class="glint" fill="#fff5bd" d="M50 3Q51 9 57 10Q51 11 50 17Q49 11 43 10Q49 9 50 3Z"/>
+<g class="body">
+<path class="tail" fill="#8deca7" stroke="#00362f" stroke-width="4" stroke-linejoin="round" d="M5 45C7 26 12 8 25 8C38 8 38 25 61 19Q53 34 42 34Q46 44 33 47L6 54Z"/>
+<g class="eyes"><ellipse cx="17" cy="25" rx="3.5" ry="6.5" transform="rotate(12 17 25)"/><ellipse cx="27" cy="27" rx="3.6" ry="6.6" transform="rotate(12 27 27)"/></g>
+</g>
+<path fill="#fff2d8" stroke="#00362f" stroke-width="4" stroke-linejoin="round" d="M4 53V42Q4 37 9 37H22Q26 37 29 42L32 46H53Q57 46 57 50V54H4Z"/>
+<g class="paw">
+<path fill="#8deca7" stroke="#00362f" stroke-width="3.7" d="M30 45C28 35 44 34 46 42C49 48 45 51 41 49Q38 52 35 49Q30 50 30 45Z"/>
+<path fill="none" stroke="#00362f" stroke-width="1.9" stroke-linecap="round" d="M35 49L35 45M41 49L41 45"/>
+</g></g></svg>

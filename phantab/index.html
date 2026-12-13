@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phantab · Give your agent a way back in</title>
+<meta name="description" content="Let your AI agent sign back in with a saved login or vault passkey, keep passwords out of chat and bring you the tab when a site needs you.">
+<link rel="canonical" href="https://mmore35.github.io/phantab/">
+<link rel="icon" href="../assets/ghost.svg">
+<link rel="stylesheet" href="product.css">
+<script defer src="product.js"></script>
+<script defer src="verify.js"></script>
+</head>
+<body>
+<main id="top"><div class="night">
+<header class="wrap">
+<a class="brand" href="#top"><img src="../assets/ghost.svg" width="50" height="50" alt="">phantab</a>
+<nav aria-label="Phantab"><a href="#demo">See it work</a><a href="#compare">Why Phantab?</a><a href="#install">Download ↓</a></nav>
+<button id="motion" aria-label="Pause animation" title="Pause animation" hidden>Ⅱ</button>
+</header>
+<section class="hero wrap">
+<div class="intro">
+<p class="kicker">For Claude Code, Codex &amp; other MCP agents</p>
+<h1>Signed out?<br><em>Keep going.</em></h1>
+<p class="lead">Phantab connects your AI agent to Chrome and your password manager. It can sign back in with a saved password, code or vault passkey, all without putting your password in the chat.</p>
+<div class="actions"><a class="primary" href="#install">Get Phantab <span>↓</span></a><a href="#demo">See an example <span>↘</span></a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg class="orbit" viewBox="0 0 500 500" fill="none">
+<defs><pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#92fbb1" opacity=".26"/></pattern>
+<path id="star" d="M0 -13Q1 -1 11 0Q1 1 0 13Q-1 1 -11 0Q-1 -1 0 -13" fill="#ffedae"/></defs>
+<circle cx="250" cy="250" r="230" fill="url(#dots)"/>
+<g stroke="#98ffd5" opacity=".34"><ellipse cx="245" cy="254" rx="236" ry="150" transform="rotate(-27 245 254)"/><ellipse cx="245" cy="254" rx="237" ry="150" transform="rotate(34 245 254)" stroke-dasharray="4 7"/></g>
+<g class="spark"><use href="#star" x="60" y="195"/><use href="#star" x="422" y="94"/><use href="#star" x="380" y="428"/></g>
+<use href="#star" transform="translate(97 164) scale(.5)"/><use href="#star" transform="translate(453 290) scale(.7)"/>
+<path d="M100 113q-45 -25 -54 4c-9 34 44 16 17-4s-43 36-16 65" stroke="#ffedae" stroke-width="2" stroke-dasharray="4 6"/>
+</svg>
+<svg class="key" viewBox="0 0 112 66" fill="#ffe6a7" stroke="#072f29" stroke-width="4" stroke-linejoin="round">
+<path d="M51 21a26 26 0 1 0 0 23h20v11h13V44h10v7h12V21Z"/><circle cx="22" cy="32" r="8" fill="#0b4036"/>
+<path d="M52 28h47" stroke="#fff8da" stroke-width="5" stroke-linecap="round"/></svg>
+<img class="mascot" src="../assets/ghost.svg" alt="">
+<div class="window"><div class="bar"><i></i><i></i><i></i></div>
+<div class="receipt"><div class="paper">✓</div><div><b>December invoice</b><small>Signed in · PDF found</small></div></div>
+</div>
+</div>
+</section>
+</div>
+<section class="demo wrap" id="demo">
+<div class="copy">
+<p class="kicker">Interactive example</p>
+<h2>“Find my latest invoice.”</h2>
+<p>The billing portal signed you out overnight. What happens when your agent gets there?</p>
+<div class="choices" role="group" aria-label="Choose a sign-in step">
+<button aria-pressed="true" data-step="password">Saved password</button>
+<button aria-pressed="false" data-step="passkey">Vault passkey</button>
+<button aria-pressed="false" data-step="human">Phone approval</button>
+</div>
+</div>
+<div class="stage">
+<div class="browser"><span class="lights">● ● ●</span> billing.example <span>▢</span></div>
+<div class="story" aria-live="polite">
+<p id="event">Your session has expired</p>
+<div class="symbol" aria-hidden="true">•••••</div>
+<h3 id="outcome">Phantab fills the login.</h3>
+<p id="explain">With your password manager connected, Phantab fills the saved login for this site and a saved two-step code if asked. Your agent gets the result and continues to the invoice.</p>
+</div>
+<p class="note">Illustration only · No accounts connected</p>
+</div>
+</section>
+<section id="compare">
+<div class="wrap contrast">
+<div>
+<p class="kicker">Already using Chrome DevTools MCP?</p>
+<h2>The difference shows up at the next sign-in.</h2>
+<p>Connecting to a signed-in tab works beautifully until a store asks for your password again. Phantab can ask your configured vault for the matching login without asking you to paste it into chat.</p>
+</div>
+<div class="result">
+<h3>When the shop asked again</h3>
+<p>Completed tasks with a saved login and no credentials pasted into chat</p>
+<div class="score"><span>Phantab</span><b>10 / 10</b></div>
+<div class="score"><span>Chrome DevTools MCP</span><b>0 / 10</b></div>
+<small>We tested Phantab (a511285) and Chrome DevTools MCP 1.13.0 in November 2026 with a local shop, a simulated vault and five runs per scenario. Both tools filled the cart with a valid session. These results cover reauthentication and expired sessions only.</small>
+<a href="https://github.com/Mmore35/phantab/blob/main/docs/PARITY.md">Read the test setup and results ↗</a>
+</div>
+</div>
+</section>
+<section class="wrap more">
+<p class="kicker">Working side by side</p>
+<h2>One browser. Room for both of you.</h2>
+<div class="features">
+<div><b>01</b><h3>Keep your place</h3><p>Your agent works in separate hidden windows in your chosen Chrome profile. Keep typing in your own tab while it works.</p></div>
+<div><b>02</b><h3>Step in for one check</h3><p>Phantab brings you the actual page for a human check. Complete it there and your agent can carry on with the form still filled in.</p></div>
+<div><b>03</b><h3>Take the wheel</h3><p>The toolbar ghost shows PT while agents work. Click it to stop agent control across tabs. You can also ask to see a single page mid-task.</p></div>
+</div>
+</section>
+<section id="install"><div class="wrap">
+<p class="kicker">Download &amp; setup</p>
+<h2>Bring the ghost along.</h2>
+<p>Choose a Chrome profile you trust your agent to use. It can read signed-in pages and take actions as you. A separate profile can keep your personal browsing apart.</p>
+<!-- release:start -->
+<div class="buttons"><a class="button" href="https://github.com/Mmore35/phantab/releases/download/v0.6.10/phantab-windows-x64-bundle.zip">↓ Windows x64 · ZIP</a><a class="button secondary" href="https://github.com/Mmore35/phantab/releases/download/v0.6.10/phantab-macos-arm64-bundle.zip">↓ Mac · Apple silicon ZIP</a></div>
+<small>v0.6.10 · Free and open source · Chrome 125 or newer · Unsigned downloads</small>
+<details><summary>Windows x64 · ZIP</summary><p>Check the original download on this device before opening it. Nothing is uploaded.</p><label>Choose phantab-windows-x64-bundle.zip <input type="file" data-bytes="10414050" data-hash="f4f113cc96d2bfdda614a9a76bf402671d0f25c24fd200274b474239f0c5e329"></label><output aria-live="polite"></output><small>SHA-256 <code>f4f113cc96d2bfdda614a9a76bf402671d0f25c24fd200274b474239f0c5e329</code></small><p>Extract all files. Open PowerShell in the extracted phantab-windows-x64 folder. Run <code>powershell -NoProfile -ExecutionPolicy Bypass -File .&#92;install.ps1</code>.</p></details><details><summary>Mac · Apple silicon ZIP</summary><p>Check the original download on this device before opening it. Nothing is uploaded.</p><label>Choose phantab-macos-arm64-bundle.zip <input type="file" data-bytes="8078082" data-hash="1d166e43287efb46769c1e926949b9019e2d605756d3040c18b573fdcbedfbc2"></label><output aria-live="polite"></output><small>SHA-256 <code>1d166e43287efb46769c1e926949b9019e2d605756d3040c18b573fdcbedfbc2</code></small><p>Unzip the download. Open Terminal in the phantab-macos-arm64 folder and run <code>bash install.sh</code>.</p></details>
+<!-- release:end -->
+<h3>Connect Chrome</h3>
+<p>In your chosen profile, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Pick the extension folder the installer shows. Restart your agent.</p>
+<p><a href="guide.html">Try your first task →</a>　<a href="https://github.com/Mmore35/phantab/blob/main/docs/BITWARDEN.md">Connect Bitwarden ↗</a></p>
+<details><summary>What can Phantab sign in with?</summary><p>Bitwarden is built in. You can also configure a compatible <a href="https://github.com/Mmore35/phantab/blob/main/docs/VAULTS.md">provider</a>. Support depends on the provider and what you’ve saved. Passkeys require the default parity mode and a supported request on the main page. A passkey on your phone, Windows Hello or a physical key still needs you.</p></details>
+<details><summary>Can my agent create an account, too?</summary><p>When you ask it to sign up, Phantab can generate a password, save it in Bitwarden or another supported provider and fill the form. You’ll find the login in your vault the next time you need it.</p></details>
+<details><summary>What if my agent can’t connect?</summary><p>Check that the bridge is enabled in the profile you picked. The installer sets up Claude Code and adds Codex when its configuration file exists. Restart your agent and check its MCP settings. See the <a href="https://github.com/Mmore35/phantab/blob/main/docs/INSTALL-WINDOWS.md">Windows</a> or <a href="https://github.com/Mmore35/phantab/blob/main/docs/INSTALL-MAC.md">Mac</a> instructions if you’re stuck.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a href="../index.html">← Mike Morel’s factory</a><a href="privacy.html">Privacy</a><a href="https://github.com/Mmore35/phantab">GitHub ↗</a></footer>
+</body></html>

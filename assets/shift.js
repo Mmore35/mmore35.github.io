@@ -114,6 +114,7 @@
   function motion(on){
     running=on
     laffy.src=stillSprite+(on?'#flight':'')
+    el('ghost').querySelector('img').src='assets/ghost.svg'+(on?'#flight':'')
     last=0
     const button=el('motion')
     button.title=on?'Pause animation':'Resume animation'
@@ -182,7 +183,36 @@
     open('merges')
     if(location.protocol!=='file:')history.replaceState(history.state,'','#merges')
   }
-  el('ghost').onclick=()=>open('projects','phantab')
+  // Leave the valley in a mint iris. Modified clicks still open a normal new tab.
+  let departing=false
+  for(const link of [el('ghost'),el('phantab')]){
+    if(location.protocol!=='file:')link.href='phantab/'
+    link.addEventListener('click',event=>{
+      if(event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey)return
+      try{sessionStorage.setItem('phantab-motion',running?'on':'off')}catch{}
+      if(!running || reduced.matches || !link.animate)return
+      event.preventDefault()
+      if(departing)return
+      departing=true
+      const box=link.querySelector('img').getBoundingClientRect()
+      const iris=document.createElement('div')
+      iris.className='to-phantab'
+      iris.setAttribute('aria-hidden','true')
+      document.querySelector('dialog[open]')?.close()
+      document.body.append(iris)
+      window.dispatchEvent(new Event('leavevalley'))
+      const origin=(box.left+box.width/2)+'px '+(box.top+box.height/2)+'px'
+      const sweep=iris.animate([
+        {clipPath:'circle(0px at '+origin+')',background:'#8deca7'},
+        {clipPath:'circle(150vmax at '+origin+')',background:'#062d28'}
+      ],{duration:520,easing:'cubic-bezier(.65,0,.3,1)',fill:'forwards'})
+      sweep.finished.then(()=>location.assign(link.href))
+    })
+  }
+  window.addEventListener('pageshow',()=>{
+    departing=false
+    document.querySelector('.to-phantab')?.remove()
+  })
   el('cat').onclick=()=>open('projects','hotpl8')
   for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',event=>{
     if(event.target!==dialog)return

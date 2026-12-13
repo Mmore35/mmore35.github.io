@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First tasks · Phantab</title>
+<link rel="stylesheet" href="guide.css">
+<header><strong><img src="icons/icon-48.png" width="44" height="44" alt="">phantab</strong><a href="index.html" style="color:inherit">← Phantab</a></header>
+<main>
+<section id="connection" hidden><span role="status">Checking the local bridge…</span><button>Check again</button></section>
+<h1>Give your agent a first task.</h1>
+<p>Restart Claude Code or Codex, then copy a request into a new chat. Look for a Phantab tool call in the reply.</p>
+<div class="choices" aria-label="Choose a task" role="group">
+<button aria-pressed="true">01　Test the connection</button>
+<button aria-pressed="false">02　Read an article</button>
+<button aria-pressed="false">03　Compare products</button>
+</div>
+<article>
+<label for="request">Your request</label>
+<textarea id="request" rows="3" readonly></textarea>
+<button id="copy">Copy request</button>
+<p id="hint"></p>
+</article>
+<footer>When the toolbar ghost shows <b>PT</b>, an agent is active. Click it to stop agent control.</footer>
+</main>
+<script defer src="guide.js"></script>
+</html>
