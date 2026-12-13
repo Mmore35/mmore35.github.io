@@ -40,9 +40,12 @@ body{background:#0c1026}
 .out{display:flex;gap:24px;font-weight:580}
 #world .friend{position:absolute;width:56px;height:56px;top:0;left:0;border-radius:50%;will-change:transform;z-index:2}
 .friend img{image-rendering:pixelated;width:100%;height:100%;filter:drop-shadow(0 0 7px #77ffc94f);transition:scale .18s}
+/* Keep phantab in front of the rainbow when they take off together. */
+#world #ghost{z-index:3}
 /* Center the cat over its perch, leaving room for the rainbow behind it. */
 #cat img{flex:none;width:143%;translate:-14% 0;filter:drop-shadow(0 0 6px #d8b5ff66)}
-#cat.visiting img{translate:14% 0;transform:scaleX(-1)}
+#cat.flipped img{translate:14% 0}
+.friend.flipped img{transform:scaleX(-1)}
 .friend:hover img,.friend:focus-visible img{scale:1.12}
 .friend span{pointer-events:none;position:absolute;bottom:100%;padding:4px 9px;border-radius:6px;background:#14132e;color:var(--cream);opacity:0;font-size:13px}
 .friend:hover span,.friend:focus-visible span{opacity:1}

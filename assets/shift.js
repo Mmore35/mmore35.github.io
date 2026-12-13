@@ -4,7 +4,11 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const valley=createValley(el('valley'))
   const stars=createStars(el('stars'))
-  const actors=[el('ghost'),el('cat')].map(button=>({button,x:0,y:0,vx:0,vy:0}))
+  const actors=[el('ghost'),el('cat')].map((button,i)=>({
+    button,side:i?1:-1,x:0,y:0,vx:0,vy:0
+  }))
+  const laffy=el('cat').querySelector('img')
+  const stillSprite=laffy.getAttribute('src')
   let running=!reduced.matches,visible=true,frame=0,elapsed=0,last=0,landTime=-1
   let targetX=0,targetY=0,cameraX=0,cameraY=0,w,h,visit=null
   const now=()=>performance.now()/1000
@@ -23,14 +27,17 @@
     actor[velocity]=(actor[velocity]-speed*slope*dt)*falloff
   }
   function friends(dt,time,initial) {
-    if(visit && time-visit.at>1.92)visit=null
-    // Face phantab during a visit so the rainbow trails away from both faces.
-    actors[1].button.classList.toggle('visiting',!!visit)
+    // Use the same clock as the springs so a slow frame cannot skip the flight.
+    const age=visit ? elapsed-visit.at : 0
+    if(age>1.92)visit=null
     for(const [i,actor] of actors.entries()){
+      const {side}=actor
       let [x,y]=home(i,elapsed)
+      // Keep one heading through the hop. Letting the spring or idle drift
+      // choose the direction every frame makes the sprites twitch at rest.
+      let facing=initial || Math.abs(x-actor.x)<12 ? side : Math.sign(x-actor.x)
       if(visit){
-        const age=time-visit.at
-        const side=i?1:-1
+        facing=age<.58 ? visit.headings[i] : -side
         const hop=Math.sin(Math.PI*limit(age/.63,0,1))
         x=visit.x+side*(27+hop*20)
         y=visit.y-16+side*hop*38+Math.sin(age*7+side)*3
@@ -38,13 +45,15 @@
       if(initial){
         actor.x=x; actor.y=y;actor.vx=0;actor.vy=0
       } else {
-        move(actor,'x',x,dt,visit?12-i*2:6)
+        // Equal horizontal speeds keep phantab from overtaking Laffy on long trips.
+        move(actor,'x',x,dt,visit?11:6)
         move(actor,'y',y,dt,visit?13-i*2:6)
       }
+      actor.button.classList.toggle('flipped',facing!==side)
       const angle=limit(actor.vx*.013,-13,13)
       actor.button.style.transform='translate3d('+actor.x.toFixed(2)+'px,'+actor.y.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+angle.toFixed(2)+'deg)'
     }
-    if(visit && !visit.met && time-visit.at>.78){
+    if(visit && !visit.met && age>.78){
       visit.met=true
       stars.love(visit.x,visit.y-54,time)
     }
@@ -68,7 +77,8 @@
     const bounds=world.getBoundingClientRect()
     const x=event.clientX-bounds.left,y=event.clientY-bounds.top,time=now()
     stars.burst(x,y,time)
-    visit={x:limit(x,56,w-82),y:limit(y,85,h-85),at:time,met:false}
+    const headings=actors.map(actor=>Math.sign(x-actor.x) || -actor.side)
+    visit={x:limit(x,56,w-82),y:limit(y,85,h-85),at:elapsed,met:false,headings}
   })
   function schedule(){
     if(running && !frame && visible && !document.hidden)frame=requestAnimationFrame(tick)
@@ -103,6 +113,7 @@
   }
   function motion(on){
     running=on
+    laffy.src=stillSprite+(on?'#flight':'')
     last=0
     const button=el('motion')
     button.title=on?'Pause animation':'Resume animation'

@@ -1,31 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 22" shape-rendering="crispEdges">
-  <!-- Starlight and a stepped ribbon of color -->
-  <g>
-    <path fill="#ff6685" d="M1 7h6V6h7v1h6v2h-6V8H7v1H1z"/>
-    <path fill="#ff9d55" d="M1 9h6V8h7v1h6v2h-6v-1H7v1H1z"/>
-    <path fill="#ffe97c" d="M1 11h6v-1h7v1h6v2h-6v-1H7v1H1z"/>
-    <path fill="#61e4a9" d="M1 13h6v-1h7v1h6v2h-6v-1H7v1H1z"/>
-    <path fill="#61c4ff" d="M1 15h6v-1h7v1h6v2h-6v-1H7v1H1z"/>
-    <path fill="#ae90ff" d="M1 17h6v-1h7v1h6v2h-6v-1H7v1H1z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 40 28" shape-rendering="crispEdges">
+  <!-- Only the rooftop requests #flight. The same file is a still icon elsewhere. -->
+  <style>
+    #flight:target .stride { animation: bounce .5s steps(1) infinite }
+    #flight:target .head { animation: nod .5s steps(1) infinite }
+    #flight:target .paws { animation: run .5s steps(1) infinite }
+    #flight:target .rear { animation-direction: reverse }
+    #flight:target .tail { animation: flick 1s steps(1) infinite }
+    #flight:target .band { animation: wave .5s steps(1) infinite }
+    #flight:target .middle { animation-delay: -.1667s }
+    #flight:target .end { animation-delay: -.3333s }
+    #flight:target .spark { animation: twinkle 1s steps(12) infinite }
+    #flight:target .second { animation-delay: -.5s }
+    #flight:target .third { animation-delay: -.25s }
+    @keyframes bounce {
+      0%,83.33% { transform: translateY(1px) }
+      16.67%,66.67% { transform: translateY(-1px) }
+      33.33%,50% { transform: translateY(-2px) }
+    }
+    @keyframes nod { 33.33%,50% { transform: translateY(1px) } 66.67% { transform: none } }
+    @keyframes run {
+      0% { transform: translate(0,0) }
+      16.67% { transform: translate(1px,-1px) }
+      33.33% { transform: translate(2px,-1px) }
+      50% { transform: translate(1px,0) }
+      66.67% { transform: translate(-1px,1px) }
+      83.33% { transform: translate(-2px,0) }
+    }
+    @keyframes flick {
+      25%,75% { transform: translateY(1px) }
+      50% { transform: translateY(2px) }
+    }
+    @keyframes wave {
+      0%,83.33% { transform: translateY(1px) }
+      16.67%,66.67% { transform: none }
+      33.33%,50% { transform: translateY(-1px) }
+    }
+    @keyframes twinkle {
+      0% { transform: translateX(7px) scale(.35); opacity: 0 }
+      33.33% { transform: translateX(2px) scale(1); opacity: 1 }
+      66.67% { transform: translateX(-2px) scale(1); opacity: 1 }
+      100% { transform: translateX(-7px) scale(.35); opacity: 0 }
+    }
+  </style>
+  <defs>
+    <g id="colors">
+      <path fill="#ff6685" d="M0 0h6v2H0z"/>
+      <path fill="#ff9d55" d="M0 2h6v2H0z"/>
+      <path fill="#ffe97c" d="M0 4h6v2H0z"/>
+      <path fill="#61e4a9" d="M0 6h6v2H0z"/>
+      <path fill="#61c4ff" d="M0 8h6v2H0z"/>
+      <path fill="#ae90ff" d="M0 10h6v2H0z"/>
+    </g>
+    <path id="star" d="M-2 0h2v-2h1v2h2v1H1v2H0V1h-2z"/>
+  </defs>
+  <g id="flight">
+    <g transform="translate(1 7)">
+      <use class="band end" href="#colors"/>
+      <use class="band middle" href="#colors" x="6"/>
+      <use class="band" href="#colors" x="12"/>
+    </g>
+    <g fill="#fff4cb" transform="translate(8 1)"><use class="spark" href="#star"/></g>
+    <g fill="#fffaff" transform="translate(8 22) scale(.8)"><use class="spark second" href="#star"/></g>
+    <g fill="#ffedac" transform="translate(18 0) scale(.55)"><use class="spark third" href="#star"/></g>
+    <g class="stride">
+      <g class="tail">
+        <path fill="#241e40" d="M19 11h-5v-1h-2V9h-1V7h-1V4h1V3h3v1h1v2h1v1h3z"/>
+        <path fill="#fffaf2" d="M19 10h-5V9h-2V7h-1V4h3v3h1v1h4z"/>
+        <path fill="#aca3bf" d="M11 4h3v2h-3zm3 3h1v1h1v2h-2z"/>
+      </g>
+      <!-- Tucked far paws and the arched back -->
+      <path fill="#241e40" d="M18 15h16v2h1v2h-1v1h-5v-2h-6v2h-5z"/>
+      <path fill="#b9afcc" d="M30 17h4v2h-4zm-11 0h3v2h-3z"/>
+      <path fill="#241e40" d="M15 10h1V8h2V7h2V6h8v13h-9v-1h-3v-2h-1z"/>
+      <path fill="#fffaf2" d="M16 10h1V9h2V8h2V7h6v11h-8v-1h-2v-2h-1z"/>
+      <path fill="#aca3bf" d="M17 9h2v4h-2zm3-2h2v4h-2z"/>
+      <path fill="#d9cfe0" d="M17 15h10v3h-8v-1h-2z"/>
+      <g class="paws rear">
+        <path fill="#241e40" d="M16 15h3v3h-1v2h-6v-1h-1v-3h2v-1h3z"/>
+        <path fill="#fffaf2" d="M16 14h3v3h-2v2h-5v-2h2v-1h2z"/>
+        <path fill="#aca3bf" d="M15 16h2v2h-2z"/>
+      </g>
+      <!-- A short bent foreleg with a dark edge below the bell. -->
+      <g class="paws">
+        <path fill="#241e40" d="M24 15h5v2h2v1h1v3h-1v1h-6v-1h-1z"/>
+        <path fill="#fffaf2" d="M25 16h3v2h2v1h1v2h-5v-1h-1z"/>
+        <path fill="#d9cfe0" d="M26 20h2v1h-2z"/>
+      </g>
+      <path fill="#241e40" d="M22 9h3v5h1v3h-1v2h-4v-4h1z"/>
+      <path fill="#fa6c65" d="M23 10h1v4h1v2h-2z"/>
+      <path fill="#ffbd45" d="M22 16h2v2h-2z"/>
+      <path fill="#fff4cb" d="M22 16h1v1h-1z"/>
+      <g class="head">
+        <path fill="#241e40" d="M24 2h3v1h1v1h1v1h5V4h1V3h1V2h3v7h1v6h-1v1h-2v1H26v-1h-2v-2h-1V9h1z"/>
+        <path fill="#fffaf2" d="M25 3h2v1h1v1h1v1h5V5h1V4h1V3h2v6h1v5h-1v1h-2v1h-9v-1h-2v-1h-1V9h1z"/>
+        <path fill="#b4abc5" d="M25 3h2v1h1v1h1v2h-3v1h-1zm11 0h2v5h-1V7h-3V5h1V4h1zM24 10h2v1h-2zm14 0h1v1h-1z"/>
+        <path fill="#d6cddd" d="M29 6h1v2h-1zm2 0h2v3h-2zm3 0h1v2h-1zM26 14h2v1h-2zm2 1h7v1h-7z"/>
+        <path fill="#ffacb8" d="M26 5h1v1h-1zm10 0h1v1h-1zM26 12h2v1h-2zm11 0h2v1h-2z"/>
+        <path fill="#312942" d="M28 9h2v3h-2zm7 0h2v3h-2zm-4 4h1v1h-1zm2 0h1v1h-1z"/>
+        <path fill="#469df7" d="M28 11h2v1h-2zm7 0h2v1h-2z"/>
+        <path fill="#fff" d="M28 9h1v1h-1zm7 0h1v1h-1z"/>
+        <path fill="#ff8899" d="M32 12h1v1h-1z"/>
+      </g>
+    </g>
   </g>
-  <path fill="#fff4cb" d="M4 2h1v1h1v1H5v1H4V4H3V3h1zm15 1h1v1h-1zM8 19h1v1H8z"/>
-  <!-- Striped tail, back, and outstretched paws -->
-  <path fill="#241e40" d="M17 10h-4V9h-2V7h-1V4h1V3h3v1h1v2h2v1h3V6h8v12h-7v1h-3v1h-6v-1h-1v-3h2v-1h2v-3h2z"/>
-  <path fill="#fffaf2" d="M18 10V9h-5V8h-1V7h-1V4h3v3h3v1h4V7h6v10h-7v1h-3v1h-5v-2h2v-1h2v-4h2z"/>
-  <path fill="#aca3bf" d="M11 4h3v2h-3zm3 3h2v2h-2zm4 1h2v4h-2zm3-1h2v3h-2zm-5 8h3v2h-3z"/>
-  <path fill="#d9cfe0" d="M19 14h8v3h-7v1h-3v-1h2z"/>
-  <path fill="#241e40" d="M23 16h15v1h1v3h-9v-1h-5v-1h-2z"/>
-  <path fill="#fffaf2" d="M28 17h10v2h-7v-1h-3z"/>
-  <path fill="#fa6c65" d="M23 10h2v4h2v2h2v2h-4v-2h-2z"/>
-  <path fill="#ffcf61" d="M24 16h2v2h-2z"/>
-  <!-- Laffy's silver markings and blue eyes -->
-  <path fill="#241e40" d="M24 2h3v1h1v1h1v1h5V4h1V3h1V2h3v7h1v6h-1v1h-2v1H26v-1h-2v-2h-1V9h1z"/>
-  <path fill="#fffaf2" d="M25 3h2v1h1v1h1v1h5V5h1V4h1V3h2v6h1v5h-1v1h-2v1h-9v-1h-2v-1h-1V9h1z"/>
-  <path fill="#b4abc5" d="M25 3h2v1h1v1h1v2h-3v1h-1zm11 0h2v5h-1V7h-3V5h1V4h1zM24 10h2v1h-2zm14 0h1v1h-1z"/>
-  <path fill="#d6cddd" d="M29 6h1v2h-1zm2 0h2v3h-2zm3 0h1v2h-1zM26 14h2v1h-2zm2 1h7v1h-7z"/>
-  <path fill="#ffacb8" d="M26 5h1v1h-1zm10 0h1v1h-1zM26 12h2v1h-2zm11 0h2v1h-2z"/>
-  <path fill="#312942" d="M28 9h2v3h-2zm7 0h2v3h-2zm-4 4h1v1h-1zm2 0h1v1h-1z"/>
-  <path fill="#469df7" d="M28 11h2v1h-2zm7 0h2v1h-2z"/>
-  <path fill="#fff" d="M28 9h1v1h-1zm7 0h1v1h-1z"/>
-  <path fill="#ff8899" d="M32 12h1v1h-1z"/>
 </svg>
