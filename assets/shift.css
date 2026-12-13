@@ -45,8 +45,8 @@ body{background:#0c1026}
 #ghost img{image-rendering:auto}
 .to-phantab{position:fixed;inset:0;z-index:1000;pointer-events:all;background:#062d28}
 /* Center the cat over its perch, leaving room for the rainbow behind it. */
-#cat img{flex:none;width:143%;translate:-14% 0;filter:drop-shadow(0 0 6px #d8b5ff66)}
-#cat.flipped img{translate:14% 0}
+#cat img{flex:none;width:96px;height:48px;translate:-16px 0;scale:1;filter:drop-shadow(0 0 6px #d8b5ff66)}
+#cat.flipped img{translate:16px 0}
 .friend.flipped img{transform:scaleX(-1)}
 .friend:hover img,.friend:focus-visible img{scale:1.12}
 .friend span{pointer-events:none;position:absolute;bottom:100%;padding:4px 9px;border-radius:6px;background:#14132e;color:var(--cream);opacity:0;font-size:13px}
@@ -168,9 +168,10 @@ dialog .row:hover{color:var(--apricot)}
 #projects h2{display:flex;align-items:end;height:122px;margin:0 -28px 8px;padding:0 32px 22px;background:linear-gradient(0deg,#1f2545,transparent 37%),linear-gradient(90deg,#1c2244 0%,#1c2244a8 36%,transparent 62%),url(night.png) right 52%/cover;image-rendering:pixelated;font-size:42px}
 #projects .row{margin:0 -10px;padding:15px 14px;border:1px solid transparent;border-radius:12px;gap:17px;transition:background .2s,border-color .2s}
 #projects .row img{image-rendering:pixelated;filter:drop-shadow(0 0 13px #95bfff4a);transition:transform .24s}
-#projects #hotpl8 img{width:62px;margin-inline:-6px;filter:drop-shadow(0 0 10px #d8b5ff4d)}
+#projects #hotpl8 img{width:48px;height:24px;margin-inline:1px;filter:drop-shadow(0 0 10px #d8b5ff4d)}
 #projects .row:is(.selected,:hover,:focus-visible){background:#9599ff14;border-color:#acb2ff38;outline-offset:1px}
 #projects .row:is(.selected,:hover,:focus-visible) img{transform:translateY(-3px) rotate(-5deg)}
+#projects #hotpl8:is(.selected,:hover,:focus-visible) img{transform:translateY(-3px)}
 #projects .row p{line-height:1.45;color:#ced1e6}
 #projects .lab-heading{display:flex;align-items:center;gap:10px;margin:16px 4px 4px;font:600 12px/1.4 monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffc08e}
 .lab-heading:after{content:"";flex:1;border-top:1px solid #abb9f236}
@@ -182,7 +183,7 @@ dialog .row:hover{color:var(--apricot)}
  #essay .switches button{width:32px;height:32px}
  #projects{padding:0 17px 16px;max-height:90svh}
  #projects h2{height:92px;margin:0 -17px 2px;padding:0 20px 12px;font-size:34px}
- #projects #hotpl8 img{width:46px;margin-inline:-4px}
+ #projects #hotpl8 img{width:48px;margin-inline:-5px}
  #projects .row{gap:11px;padding:12px 10px}
 }
 @media(max-width:470px){

@@ -78,7 +78,7 @@
     const x=event.clientX-bounds.left,y=event.clientY-bounds.top,time=now()
     stars.burst(x,y,time)
     const headings=actors.map(actor=>Math.sign(x-actor.x) || -actor.side)
-    visit={x:limit(x,56,w-82),y:limit(y,85,h-85),at:elapsed,met:false,headings}
+    visit={x:limit(x,56,w-94),y:limit(y,85,h-85),at:elapsed,met:false,headings}
   })
   function schedule(){
     if(running && !frame && visible && !document.hidden)frame=requestAnimationFrame(tick)
