@@ -1,0 +1,152 @@
+;(() => {
+  const el=id=>document.getElementById(id)
+  const world=el('world')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const valley=createValley(el('valley'))
+  const stars=createStars(el('stars'))
+  const actors=[el('ghost'),el('cat')].map(button=>({button,x:0,y:0,vx:0,vy:0}))
+  let running=!reduced.matches,visible=true,frame=0,elapsed=0,last=0,landTime=-1
+  let targetX=0,targetY=0,cameraX=0,cameraY=0,w,h,visit=null
+  const now=()=>performance.now()/1000
+  const limit=(value,min,max)=>Math.min(max,Math.max(min,value))
+  function home(i,t){
+    const [x,y]=valley.perch(i,cameraX,cameraY)
+    return [x*w+Math.sin(t*1.3+i)*4, y*h+Math.cos(t*2.2+i*2.8)*4]
+  }
+  // Solve a damped spring from the current position AND velocity, including
+  // when a second click redirects both characters midway through a visit.
+  function move(actor,axis,to,dt,speed) {
+    const delta=actor[axis]-to,velocity='v'+axis
+    const slope=actor[velocity]+speed*delta
+    const falloff=Math.exp(-speed*dt)
+    actor[axis]=to+(delta+slope*dt)*falloff
+    actor[velocity]=(actor[velocity]-speed*slope*dt)*falloff
+  }
+  function friends(dt,time,initial) {
+    if(visit && time-visit.at>1.92)visit=null
+    for(const [i,actor] of actors.entries()){
+      let [x,y]=home(i,elapsed)
+      if(visit){
+        const age=time-visit.at
+        const side=i?1:-1
+        const hop=Math.sin(Math.PI*limit(age/.63,0,1))
+        x=visit.x+side*(23+hop*20)
+        y=visit.y-16+side*hop*38+Math.sin(age*7+side)*3
+      }
+      if(initial){
+        actor.x=x; actor.y=y;actor.vx=0;actor.vy=0
+      } else {
+        move(actor,'x',x,dt,visit?12-i*2:6)
+        move(actor,'y',y,dt,visit?13-i*2:6)
+      }
+      const angle=limit(actor.vx*.013,-13,13)
+      actor.button.style.transform='translate3d('+actor.x.toFixed(2)+'px,'+actor.y.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+angle.toFixed(2)+'deg)'
+    }
+    if(visit && !visit.met && time-visit.at>.78){
+      visit.met=true
+      stars.love(visit.x,visit.y-54,time)
+    }
+  }
+  world.addEventListener('pointermove',event=>{
+    if(!running || event.pointerType==='touch')return
+    const bounds=world.getBoundingClientRect()
+    const packets=event.getCoalescedEvents?.()||[]
+    const time=now()
+    for(const e of packets)stars.add(e.clientX-bounds.left,e.clientY-bounds.top,time)
+    const x=event.clientX-bounds.left,y=event.clientY-bounds.top
+    targetX=2*x/w-1;targetY=2*y/h-1
+    stars.add(x,y,time)
+  },{passive:true})
+  world.addEventListener('pointerleave',()=>{
+    targetX=targetY=0
+    stars.leave()
+  })
+  world.addEventListener('click',event=>{
+    if(!running || event.target.closest('button,a') || window.getSelection()?.toString())return
+    const bounds=world.getBoundingClientRect()
+    const x=event.clientX-bounds.left,y=event.clientY-bounds.top,time=now()
+    stars.burst(x,y,time)
+    visit={x:limit(x,56,w-56),y:limit(y,85,h-85),at:time,met:false}
+  })
+  function schedule(){
+    if(running && !frame && visible && !document.hidden)frame=requestAnimationFrame(tick)
+  }
+  function tick(){
+    frame=0
+    if(!running || !visible || document.hidden)return
+    const time=now()
+    const dt=last?limit(time-last,0,.064):0
+    last=time;elapsed+=dt
+    stars.draw(time)
+    const ease=1-Math.exp(-dt*8)
+    cameraX+=(targetX-cameraX)*ease
+    cameraY+=(targetY-cameraY)*ease
+    const moving=Math.abs(cameraX-targetX)+Math.abs(cameraY-targetY)>.012
+    if(moving || elapsed-landTime>.039){
+      valley.draw(elapsed,cameraX,cameraY)
+      landTime=elapsed
+    }
+    friends(dt,time,false)
+    schedule()
+  }
+  function fit(){
+    if(!world.clientWidth)return
+    w=world.clientWidth;h=world.clientHeight
+    valley.resize()
+    stars.resize(w,h)
+    valley.draw(elapsed,cameraX,cameraY)
+    visit=null
+    friends(0,now(),true)
+    schedule()
+  }
+  function motion(on){
+    running=on
+    last=0
+    const button=el('motion')
+    button.title=on?'Pause animation':'Resume animation'
+    button.setAttribute('aria-label',button.title)
+    button.textContent=on?'Ⅱ':'▶'
+    world.classList.toggle('still',!on)
+    if(!on){
+      stars.reset()
+      visit=null
+      friends(0,now(),true)
+    }
+    schedule()
+  }
+  new ResizeObserver(fit).observe(world)
+  fit()
+  motion(running)
+  el('motion').onclick=()=>motion(!running)
+  reduced.onchange=()=>motion(!reduced.matches)
+  function wake(){
+    last=0
+    schedule()
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(world)
+  document.addEventListener('visibilitychange',wake)
+
+  function open(id,project) {
+    const dialog=el(id)
+    for(const row of el('projects').querySelectorAll('.row'))row.classList.toggle('selected',row.id===project)
+    dialog.showModal()
+    dialog.scrollTop=0
+    if(project)el(project).focus()
+  }
+  for(const link of world.querySelectorAll('nav a[href^="#"]')){
+    link.onclick=event=>{event.preventDefault();open(link.hash.slice(1))}
+  }
+  el('counter').onclick=()=>open('merges')
+  el('ghost').onclick=()=>open('projects','phantab')
+  el('cat').onclick=()=>open('projects','hotpl8')
+  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return
+    const b=dialog.getBoundingClientRect()
+    if(event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom)dialog.close()
+  })
+  function panel(){
+    if(['#projects','#about','#writing','#merges'].includes(location.hash))open(location.hash.slice(1))
+  }
+  window.addEventListener('showhome',panel)
+  panel()
+})()

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mike.svg">
+<link rel="stylesheet" href="assets/style.css">
+<meta name="author" content="Mike Morel">
+<title>How my software factory merges code while I sleep · Mike Morel</title>
+<meta name="description" content="A bug report came in at 5 a.m. By 6:08 my agent had fixed it and merged the change. Here's what I asked it to prove first, and a build guide for your agent.">
+<link rel="stylesheet" href="assets/shift.css">
+<meta name="theme-color" content="#10152d">
+<link rel="canonical" href="https://mmore35.github.io/software-factory.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mmore35.github.io/software-factory.html">
+<meta property="og:title" content="How my software factory merges code while I sleep · Mike Morel">
+<meta property="og:description" content="A bug report came in at 5 a.m. By 6:08 my agent had fixed it and merged the change. Here's what I asked it to prove first, and a build guide for your agent.">
+<meta property="og:image" content="https://mmore35.github.io/assets/night.png">
+<meta property="og:image:alt" content="Lights on at the little factory across the water">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="assets/lullaby.js"></script>
+<script defer src="assets/pages.js"></script>
+<script defer src="assets/guide.js"></script>
+<script defer src="assets/experiment.js"></script>
+</head>
+<body>
+<div id="essay">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="index.html"><img src="assets/mike.svg" width="37" height="37" alt="">Mike Morel</a>
+  <nav aria-label="Main"><a href="index.html#writing">Writing</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a></nav>
+  <div class="switches"><button id="sound" aria-label="Play lullaby" title="Play lullaby" aria-pressed="false"><span></span><span></span><span></span><span></span><span></span></button></div>
+</header>
+<main id="main" class="wrap">
+  <article>
+    <div class="feature mast">
+      <div class="sky"></div>
+      <div class="cover">
+        <a class="label back" href="index.html#writing">← Writing</a>
+        <h1>How my software factory merges code <em>while I sleep</em></h1>
+        <div class="byline">Mike Morel &nbsp;·&nbsp; <time datetime="2026-12-12">December 12, 2026</time></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>At 5:11 on a Saturday morning, my software factory got a bug report. One of my tests had failed five times in ten runs.</p>
+      <p>By 6:08 an AI agent had figured out why, written a fix and <a href="https://github.com/Mmore35/phantab/pull/87">merged it into my project</a>. I slept through the whole thing.</p>
+      <p>Which sounds pretty cool until you find out what it changed.</p>
+      <p><strong>The test.</strong></p>
+      <p>Now, if I tell an AI agent to fix a failing test and it comes back and tells me it fixed the test by changing the test, I have a few follow-up questions.</p>
+      <p>The first one is pretty simple. If we break the thing we’re testing, does the test still fail?</p>
+
+      <h2>What was the test testing?</h2>
+      <p>I built <a href="https://github.com/Mmore35/phantab">phantab</a> so my agent and I could use Chrome at the same time. Sometimes Chrome disconnects from phantab. When phantab hears about it, I want it to wake up and handle it right away.</p>
+      <p>If it misses that message, it’ll check again after half a second. So the test starts a timer, sends the message a tenth of a second later and checks that the whole thing took less than 450 milliseconds. If it just sits there until the next check, it fails.</p>
+      <p>Pretty reasonable test. Except I was also timing how long it took Windows to read a file.</p>
+      <p>The fake message in the test mentioned another Chrome extension. That sent phantab off to look up its name. On a busy machine, that lookup alone could take longer than the entire test was allowed to run.</p>
+      <p>My agent <a href="https://github.com/Mmore35/phantab/commit/836873e9dec24d56df7d96d70a0083751f133a99">changed one argument</a> so the message left that detail out. Same disconnect. Same 450 milliseconds. The tests passed 20 times in a row.</p>
+      <p>Okay. If phantab actually misses the message now, do we still catch it?</p>
+      <p>The agent deliberately made phantab sleep through it and ran the test again.</p>
+      <blockquote>It failed at 507 milliseconds.</blockquote>
+      <p>That’s my favorite result in the whole pull request.</p>
+
+      <h2>So what’s a software factory?</h2>
+      <p>Mine’s a loop. When an agent runs into something broken while it’s doing other work, it can file a report and get back to what it was doing. Another agent picks up the report and works on the bug.</p>
+      <p>I could copy the error out of one chat, paste it into another and type “hey, fix this” myself.</p>
+      <p>I’d have to be awake, though.</p>
+      <p>So I gave my agents one place to drop a report. Every two minutes a little program checks for new ones. It checks for duplicates before starting work. If one fix is already in progress, the next one waits.</p>
+      <p>Here’s what happens to a report on phantab, one of my personal projects.</p>
+      <ol class="steps">
+        <li><strong>Can you make it happen again?</strong> Start with a clean copy of the latest code. Check whether somebody’s already fixing it. Show me a test failing with the same symptom. If you can’t, stop and tell me what you tried.</li>
+        <li><strong>Fix it and show your work.</strong> Make the smallest change that fixes the problem. Run the same case again. Put the failure, the passing result and the change together in a pull request. That’s the page on GitHub where you can see exactly what changed.</li>
+        <li><strong>Get a second opinion.</strong> A different agent reviews the change from scratch. Did we fix the cause? If we changed a test, does it still catch what it’s supposed to? Run the checks on Windows and macOS. If the code changes, check and review it again.</li>
+        <li><strong>Can this one merge without me?</strong> A script checks the proposed change against rules I picked ahead of time. If it qualifies, it goes into the main copy of the code and I get a link. Otherwise, it waits for me.</li>
+      </ol>
+      <p>For example, the factory can fix a bug in the updater. It can’t decide to put out a new release. My merge script looks for tests marked “skip” and rejects changes to the scripts that run the checks.</p>
+      <p>On <a href="https://github.com/Mmore35/phantab/pull/76">an earlier fix</a>, the case the agent added passed. A different test failed on the Mac. The factory left the change open. It got merged separately later.</p>
+
+      <h2>My first set of rules was fantastic.</h2>
+      <p>I ran the rules against the changes in 20 pull requests that had already merged. Want to guess how many it would’ve let through?</p>
+      <p><strong>Zero.</strong></p>
+      <p>One of my rules meant that if the bug was in an existing test, the factory had to come get me to fix it. Which, as it turns out, is a pretty annoying rule to have at 5 in the morning.</p>
+      <p>I loosened a few rules, including that one, and tried the same 20 again. Seven cleared those rules. I still want to see changes to dependencies, releases and the factory’s own checks.</p>
+      <p>There’s a limit to what a script can tell me. It can count tests and look for a new skip. It can’t tell me the test still means something. That’s why I want to see what happens when the code is wrong on purpose.</p>
+
+      <section class="lab" id="experiment" aria-labelledby="lab-title">
+        <div class="label">Your turn · 20 real pull requests</div>
+        <h2 id="lab-title">Would you let this merge?</h2>
+        <p>Imagine the tests pass and the reviewer’s happy. Would you let the factory make this change while you’re asleep?</p>
+        <div id="controls" hidden>
+          <div id="case" role="group" aria-labelledby="case-name">
+            <div class="case-top"><b id="position"></b><a id="source"></a></div>
+            <h3 id="case-name" tabindex="-1"></h3>
+            <p id="proposal"></p>
+            <div class="choices">
+              <button type="button" id="allow" aria-pressed="false">Let it merge</button>
+              <button type="button" id="hold" aria-pressed="false">Wait for me</button>
+            </div>
+          </div>
+          <div id="verdict" aria-live="polite" aria-atomic="true"></div>
+          <div class="advance"><button type="button" id="previous">← Back</button><button type="button" id="next">Next change →</button></div>
+          <details id="record"><summary>Compare all 20</summary><p id="totals"></p>
+            <table><thead><tr><th>Change</th><th>You</th><th>First rules</th><th>Revised</th></tr></thead><tbody id="results"></tbody></table>
+            <button type="button" id="reset">Start over</button>
+          </details>
+          <small>These are historical changes. “Pass” means the change itself cleared the rules. It still needs passing tests and a clean review. Nothing here touches GitHub.</small>
+        </div>
+        <noscript>My original rules held all 20. The revised rules let seven through, including <a href="https://github.com/Mmore35/phantab/pull/76">the cleanup fix</a>. They held <a href="https://github.com/Mmore35/phantab/pull/74">the release</a>. Turn on JavaScript to try the decisions.</noscript>
+      </section>
+
+      <h2>Three more times it merged without me</h2>
+      <ul class="receipts">
+        <li><a href="https://github.com/Mmore35/phantab/pull/83">The update failed. So did the rollback.</a> Two groups of apps knew phantab by different names. The updater tried to handle both at once, then made the exact same mistake trying to put them back.</li>
+        <li><a href="https://github.com/Mmore35/phantab/pull/90">I gave phantab 30 seconds to open a page. It gave up after 15.</a> The reviewer noticed the fix also affected the Back and Forward buttons. The agent <a href="https://github.com/Mmore35/phantab/commit/b4a7de16336fdbc5350b87bcc5feb735985852eb">added the missing test</a> before it merged.</li>
+        <li><a href="https://github.com/Mmore35/phantab/pull/92">Another test needed more time.</a> This time the agent actually did raise the timeout. The test was supposed to check what happens when a connection closes. On a busy machine the timer could win the race before the connection even closed.</li>
+      </ul>
+      <p>I love that this one and the 5 a.m. fix came out of the same factory. In one, giving the test more time would’ve made it useless. In the other, giving it more time was the fix.</p>
+
+      <h2>Build a really small one</h2>
+      <p>Pick one thing you’re tired of copying from one chat to another. Grab an old bug you’ve already fixed. Give your agent the report and a copy of the code from right before the fix. Keep your answer to yourself.</p>
+      <p>Ask it to get as far as a proposed change and stop. Compare what it did with what you did. Then give it something you absolutely wouldn’t let it merge and see if it knows when to come get you.</p>
+      <aside id="guide">
+        <h3>Give this to your agent</h3>
+        <p>I wrote up the loop, the decisions you’ll need to make for your repo and a few ways to test it. It asks your agent to build a local version that stops before it publishes anything.</p>
+        <div class="downloads"><a href="factory.md" download>Download factory.md ↓</a><button type="button" id="copy" hidden>Copy guide</button><a href="factory.md">Read it</a></div>
+        <small role="status" id="status"></small>
+      </aside>
+      <p>For me, the part worth automating was everything that happened between one agent finding a bug and another one fixing it.</p>
+      <p>Oh, and the reason I picked that first example?</p>
+      <p>When I was talking through what to put in this article, I made up a time when I knew I’d be asleep. Five in the morning on a Saturday. I asked my agent to find me something like that.</p>
+      <p>It came back with 5:11.</p>
+      <p>That same Saturday.</p>
+      <p>I thought I was looking at a pull request from a few weeks ago. I had no idea it had happened that morning.</p>
+      <a class="backlink" href="index.html">← Back to Mike’s site</a>
+    </div>
+  </article>
+</main>
+<footer class="wrap"><a href="index.html">Mike Morel</a><div class="social"><a href="https://github.com/Mmore35">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael~morel/">LinkedIn <span aria-hidden="true">↗</span></a></div></footer>
+</div>
+</body>
+</html>
