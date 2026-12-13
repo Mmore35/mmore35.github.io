@@ -79,16 +79,67 @@
 </dialog>
 <dialog id="merges" aria-labelledby="merge-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h2 id="merge-name">While I was out of the loop</h2>
-  <p>These are public pull requests my factories merged without asking me. If I clicked Merge myself, it doesn’t count.</p>
-  <div id="receipts"><small>Most recent first · Austin time</small>
-    <a href="https://github.com/Mmore35/phantab/pull/101"><b>phantab #101</b> <span>Dec 13, 2026 ↗</span></a>
-    <a href="https://github.com/Mmore35/phantab/pull/98"><b>phantab #98</b> <span>Dec 12, 2026 ↗</span></a>
-    <a href="https://github.com/Mmore35/phantab/pull/92"><b>phantab #92</b> <span>Dec 12, 2026 ↗</span></a>
-    <a href="https://github.com/Mmore35/phantab/pull/90"><b>phantab #90</b> <span>Dec 12, 2026 ↗</span></a>
-    <a href="https://github.com/Mmore35/phantab/pull/87"><b>phantab #87</b> <span>Dec 12, 2026 ↗</span></a>
-    <a href="https://github.com/Mmore35/phantab/pull/83"><b>phantab #83</b> <span>Dec 11, 2026 ↗</span></a></div>
-  <a href="software-factory.html#experiment">Try the merge rules →</a>
+  <section class="log-top">
+    <h2 id="merge-name">Meanwhile, at the factory</h2>
+    <p>Sometimes I find out what I shipped by checking my own website.</p>
+    <a href="software-factory.html">How this works →</a>
+  </section>
+  <div class="log-meta"><span>Auto-merged without me</span><span>Austin time</span></div>
+  <ol id="receipts"><li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-13T06:42:46.000Z">Dec 13, 2026 · 12:42 AM</time></header>
+        <h3>The tests kept deleting each other’s work</h3>
+        <p>Every Chrome extension build starts by clearing the same folder. Now the builds take turns and the tests can still run in parallel.</p>
+        <footer><span>1 file <ins>+41</ins> <del>−0</del></span><a href="https://github.com/Mmore35/phantab/pull/101" target="_blank" rel="noopener">View PR #101 ↗</a></footer>
+      </article>
+    </li>
+    <li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-13T04:14:03.000Z">Dec 12, 2026 · 10:14 PM</time></header>
+        <h3>Two Windows shortcuts, one very abrupt exit</h3>
+        <p>Updating two shortcuts at once could crash phantab. The two jobs now wait their turn, and a regression test runs them together to catch it if it comes back.</p>
+        <footer><span>3 files <ins>+139</ins> <del>−28</del></span><a href="https://github.com/Mmore35/phantab/pull/98" target="_blank" rel="noopener">View PR #98 ↗</a></footer>
+      </article>
+    </li>
+    <li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-12T23:50:11.000Z">Dec 12, 2026 · 5:50 PM</time></header>
+        <h3>A test lost a race with its own timeout</h3>
+        <p>The test was supposed to check what happens when a connection closes. On a busy machine, its 300 ms timer could get there first. Only the test got a longer timeout.</p>
+        <footer><span>2 files <ins>+7</ins> <del>−1</del></span><a href="https://github.com/Mmore35/phantab/pull/92" target="_blank" rel="noopener">View PR #92 ↗</a></footer>
+      </article>
+    </li>
+    <li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-12T18:50:25.000Z">Dec 12, 2026 · 12:50 PM</time></header>
+        <h3>Chrome got the full 30 seconds it was promised</h3>
+        <p>Opening a page could fail after just 15 seconds. The fix gives open, reload, back and forward their full time without making every other command wait longer.</p>
+        <footer><span>2 files <ins>+92</ins> <del>−18</del></span><a href="https://github.com/Mmore35/phantab/pull/90" target="_blank" rel="noopener">View PR #90 ↗</a></footer>
+      </article>
+    </li>
+    <li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-12T12:08:56.000Z">Dec 12, 2026 · 6:08 AM</time></header>
+        <h3>A flaky test was timing the wrong thing</h3>
+        <p>A slow disk read made a fast browser response look slow. The factory isolated the timing check, ran it 20 times and made sure it still failed when the wake-up broke. I slept through this one.</p>
+        <footer><span>2 files <ins>+5</ins> <del>−4</del></span><a href="https://github.com/Mmore35/phantab/pull/87" target="_blank" rel="noopener">View PR #87 ↗</a></footer>
+      </article>
+    </li>
+    <li>
+      <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
+      <article>
+        <header><b>phantab</b><time datetime="2026-12-12T04:45:02.000Z">Dec 11, 2026 · 10:45 PM</time></header>
+        <h3>The updater could get stuck rolling back its own update</h3>
+        <p>If two apps knew phantab by different names, both the update and the rollback could fail. Now each name gets its own install.</p>
+        <footer><span>4 files <ins>+175</ins> <del>−30</del></span><a href="https://github.com/Mmore35/phantab/pull/83" target="_blank" rel="noopener">View PR #83 ↗</a></footer>
+      </article>
+    </li></ol>
+  <a class="log-end" href="software-factory.html#experiment">Which ones would you let through? Try the rules →</a>
 </dialog>
 <dialog id="projects" aria-labelledby="projects-name">
   <form method="dialog"><button aria-label="Close">×</button></form>

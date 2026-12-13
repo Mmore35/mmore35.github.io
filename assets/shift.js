@@ -128,17 +128,49 @@
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(world)
   document.addEventListener('visibilitychange',wake)
 
+  const log=el('merges'),counter=el('counter')
+  const count=Number(el('count').textContent)
+  const seenKey='factory-log-count'
+  // Reading the page is anonymous. Only remember how many merges this browser saw.
+  try{
+    const seen=Number(localStorage.getItem(seenKey))
+    if(seen>0 && seen<count){
+      counter.dataset.new=count-seen
+      counter.setAttribute('aria-label',count+' PRs merged without me. '+(count-seen)+' new since your last visit.')
+      for(const header of [...log.querySelectorAll('li header')].slice(0,count-seen)){
+        const mark=document.createElement('span')
+        mark.className='fresh'
+        mark.textContent='New'
+        header.querySelector('b').after(mark)
+      }
+    }
+  }catch{}
+  function openedLog(){
+    delete counter.dataset.new
+    counter.removeAttribute('aria-label')
+    try{
+      if(count>Number(localStorage.getItem(seenKey)))localStorage.setItem(seenKey,count)
+    }catch{}
+  }
+  log.addEventListener('close',()=>{
+    log.querySelectorAll('.fresh').forEach(node=>node.remove())
+    if(location.protocol!=='file:' && location.hash==='#merges')history.replaceState(history.state,'',location.pathname+location.search)
+  })
   function open(id,project) {
     const dialog=el(id)
     for(const row of el('projects').querySelectorAll('.row'))row.classList.toggle('selected',row.id===project)
     dialog.showModal()
     dialog.scrollTop=0
+    if(dialog===log)openedLog()
     if(project)el(project).focus()
   }
   for(const link of world.querySelectorAll('nav a[href^="#"]')){
     link.onclick=event=>{event.preventDefault();open(link.hash.slice(1))}
   }
-  el('counter').onclick=()=>open('merges')
+  counter.onclick=()=>{
+    open('merges')
+    if(location.protocol!=='file:')history.replaceState(history.state,'','#merges')
+  }
   el('ghost').onclick=()=>open('projects','phantab')
   el('cat').onclick=()=>open('projects','hotpl8')
   for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',event=>{
