@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Mike Morel, a software engineer in Austin. Tools for AI agents, experiments and notes on the software factories that fix bugs while I sleep.">
+<meta name="description" content="Mike Morel, a software engineer in Austin. Tools for coding agents, and notes on the software factory that fixes them.">
 <title>Mike Morel · Software engineer</title>
 <link rel="icon" href="assets/mike.svg">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,12 +17,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mmore35.github.io/">
 <meta property="og:title" content="Mike Morel · Software engineer">
-<meta property="og:description" content="Mike Morel, a software engineer in Austin. Tools for AI agents, experiments and notes on the software factories that fix bugs while I sleep.">
+<meta property="og:description" content="Mike Morel, a software engineer in Austin. Tools for coding agents, and notes on the software factory that fixes them.">
 <meta property="og:image" content="https://mmore35.github.io/assets/night.png">
 <meta property="og:image:alt" content="Lights on at the little factory across the water">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="assets/lullaby.js"></script>
 <script defer src="assets/pages.js"></script>
+<script defer src="assets/day.js"></script>
 <script defer src="assets/landscape.js"></script>
 <script defer src="assets/stars.js"></script>
 <script defer src="assets/shift.js"></script>
@@ -47,8 +48,8 @@
   </header>
   <div class="scene-copy rail">
     <div id="hello">
-      <h1>Hey, I’m Mike.</h1>
-      <p>I’m a software engineer in Austin, Texas.<br>I build tools for my agents so I can go to bed.</p>
+      <h1>Mike Morel</h1>
+      <p>Software engineer in Austin, Texas.<br>I build tools for coding agents.<br>When those tools break, the agents fix them.</p>
       <a class="read" href="software-factory.html">How my software factory works <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -64,27 +65,27 @@
         <circle cx="5" cy="4" r="2.4"/><circle cx="5" cy="16" r="2.4"/><circle cx="15" cy="15" r="2.4"/>
         <path d="M5 6v8m0-8c0 6 10 1 10 7"/>
       </svg>
-      <strong id="count">17</strong> PRs merged without me <span aria-hidden="true">↗</span>
+      <strong id="count">17</strong> pull requests merged automatically <span aria-hidden="true">↗</span>
     </button>
-    <div class="out"><a href="https://github.com/Mmore35">GitHub ↗</a><a href="https://www.linkedin.com/in/michael~morel/">LinkedIn ↗</a></div>
+    <div class="out"><a href="https://github.com/Mmore35" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/michael~morel/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   </div>
 </main>
 <dialog id="writing" aria-labelledby="writing-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="writing-name">Writing</h2>
   <a class="row" href="software-factory.html">
-    <div><img class="thumbnail" alt="" src="assets/night.png"><h3>How my software factory merges code while I sleep</h3><p>At 5:11 a.m. one of my agents got a bug report. At 6:08 it merged a fix. I slept through both.</p></div>
+    <div><img class="thumbnail" alt="" src="assets/night.png"><h3>How my software factory merges code while I sleep</h3><p>One bug report, from the first failing test to the merged fix, and what the agent had to prove in between.</p></div>
     <span aria-hidden="true">→</span>
   </a>
 </dialog>
 <dialog id="merges" aria-labelledby="merge-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <section class="log-top">
-    <h2 id="merge-name">Meanwhile, at the factory</h2>
-    <p>Sometimes I find out what I shipped by checking my own website.</p>
+    <h2 id="merge-name">Factory log</h2>
+    <p>Bugs my agents fixed, reviewed and merged on their own.</p>
     <a href="software-factory.html">How this works →</a>
   </section>
-  <div class="log-meta"><span>Auto-merged without me</span><span>Austin time</span></div>
+  <div class="log-meta"><span>Merged automatically</span><span>Austin time</span></div>
   <ol id="receipts"><li>
       <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
       <article>
@@ -188,7 +189,7 @@
       <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
       <article>
         <header><b>phantab</b><time datetime="2026-12-13T06:42:46.000Z">Dec 13, 2026 · 12:42 AM</time></header>
-        <h3>The tests kept deleting each other’s work</h3>
+        <h3>Parallel tests cleared each other’s build folder</h3>
         <p>Every Chrome extension build starts by clearing the same folder. Now the builds take turns and the tests can still run in parallel.</p>
         <footer><span>1 file <ins>+41</ins> <del>−0</del></span><a href="https://github.com/Mmore35/phantab/pull/101" target="_blank" rel="noopener">View PR #101 ↗</a></footer>
       </article>
@@ -197,8 +198,8 @@
       <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
       <article>
         <header><b>phantab</b><time datetime="2026-12-13T04:14:03.000Z">Dec 12, 2026 · 10:14 PM</time></header>
-        <h3>Two Windows shortcuts, one very abrupt exit</h3>
-        <p>Updating two shortcuts at once could crash phantab. The two jobs now wait their turn, and a regression test runs them together to catch it if it comes back.</p>
+        <h3>Updating two Windows shortcuts at once could crash phantab</h3>
+        <p>The two updates now run one at a time, and a regression test runs them together to catch it if it comes back.</p>
         <footer><span>3 files <ins>+139</ins> <del>−28</del></span><a href="https://github.com/Mmore35/phantab/pull/98" target="_blank" rel="noopener">View PR #98 ↗</a></footer>
       </article>
     </li>
@@ -206,7 +207,7 @@
       <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
       <article>
         <header><b>phantab</b><time datetime="2026-12-12T23:50:11.000Z">Dec 12, 2026 · 5:50 PM</time></header>
-        <h3>A test lost a race with its own timeout</h3>
+        <h3>A test could time out before it tested anything</h3>
         <p>The test was supposed to check what happens when a connection closes. On a busy machine, its 300 ms timer could get there first. Only the test got a longer timeout.</p>
         <footer><span>2 files <ins>+7</ins> <del>−1</del></span><a href="https://github.com/Mmore35/phantab/pull/92" target="_blank" rel="noopener">View PR #92 ↗</a></footer>
       </article>
@@ -215,8 +216,8 @@
       <img src="assets/phantab.png" width="34" height="34" loading="lazy" alt="">
       <article>
         <header><b>phantab</b><time datetime="2026-12-12T18:50:25.000Z">Dec 12, 2026 · 12:50 PM</time></header>
-        <h3>Chrome got the full 30 seconds it was promised</h3>
-        <p>Opening a page could fail after just 15 seconds. The fix gives open, reload, back and forward their full time without making every other command wait longer.</p>
+        <h3>Pages gave up after 15 seconds instead of 30</h3>
+        <p>The fix gives open, reload, back and forward their full time without making every other command wait longer.</p>
         <footer><span>2 files <ins>+92</ins> <del>−18</del></span><a href="https://github.com/Mmore35/phantab/pull/90" target="_blank" rel="noopener">View PR #90 ↗</a></footer>
       </article>
     </li>
@@ -225,7 +226,7 @@
       <article>
         <header><b>phantab</b><time datetime="2026-12-12T12:08:56.000Z">Dec 12, 2026 · 6:08 AM</time></header>
         <h3>A flaky test was timing the wrong thing</h3>
-        <p>A slow disk read made a fast browser response look slow. The factory isolated the timing check, ran it 20 times and made sure it still failed when the wake-up broke. I slept through this one.</p>
+        <p>A slow disk read made a fast browser response look slow. The factory isolated the timing check, ran it 20 times and made sure it still failed when the wake-up broke.</p>
         <footer><span>2 files <ins>+5</ins> <del>−4</del></span><a href="https://github.com/Mmore35/phantab/pull/87" target="_blank" rel="noopener">View PR #87 ↗</a></footer>
       </article>
     </li>
@@ -238,25 +239,24 @@
         <footer><span>4 files <ins>+175</ins> <del>−30</del></span><a href="https://github.com/Mmore35/phantab/pull/83" target="_blank" rel="noopener">View PR #83 ↗</a></footer>
       </article>
     </li></ol>
-  <a class="log-end" href="software-factory.html#experiment">Which ones would you let through? Try the rules →</a>
+  <a class="log-end" href="software-factory.html#experiment">See how different merge rules compare →</a>
 </dialog>
 <dialog id="projects" aria-labelledby="projects-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="projects-name">Projects</h2>
-  <a class="row" id="phantab" href="phantab/index.html"><img src="assets/phantab.png" width="52" height="52" alt=""><div><h3>phantab</h3><p>I wanted my agent to finish a task even when the site asks me to sign in again. So I gave a ghost a job.</p></div><span>→</span></a>
-  <a class="row" id="hotpl8" href="https://github.com/Mmore35/hotpl8"><img src="assets/ember.svg" width="52" height="52" alt=""><div><h3>HotPl8</h3><p>I got tired of finding out I’d hit a usage limit halfway through a task. HotPl8 tracks my Claude Code and Codex limits and switches accounts when I run out.</p></div><span>↗</span></a>
+  <a class="row" id="phantab" href="phantab/index.html"><img src="assets/phantab.png" width="52" height="52" alt=""><div><h3>phantab</h3><p>Lets your AI agent use your browser while you’re using it. You can take over its tab whenever you want, then hand it back.</p></div><span>→</span></a>
+  <a class="row" id="hotpl8" href="https://github.com/Mmore35/hotpl8" target="_blank" rel="noopener"><img src="assets/ember.svg" width="52" height="52" alt=""><div><h3>HotPl8</h3><p>Tracks usage limits across Claude Code and Codex accounts, and switches to one with room when you run out.</p></div><span>↗</span></a>
   <div class="lab-heading"><img alt="" width="25" height="23" src="assets/mike.svg">From the factory</div>
-  <a class="row" href="software-factory.html#experiment"><div><h3>How far out of the loop would you go?</h3><p>Change the rules and see how many of 20 real phantab pull requests would merge without you.</p></div><span>→</span></a>
-  <a class="row" href="software-factory.html#guide"><div><h3>Build a tiny factory</h3><p>A set of instructions you can hand to your agent.</p></div><span>→</span></a>
+  <a class="row" href="software-factory.html#experiment"><div><h3>Compare merge rules</h3><p>Four sets of rules, 20 real phantab pull requests, and which ones each set would let through.</p></div><span>→</span></a>
+  <a class="row" href="software-factory.html#guide"><div><h3>Build a small factory</h3><p>Instructions you can hand to your own agent.</p></div><span>→</span></a>
 </dialog>
 <dialog id="about" aria-labelledby="about-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h2 id="about-name">Hey, I’m Mike.</h2>
-  <p>I like getting involved early enough to help figure out what we should build and sticking around long enough to find out what we got wrong.</p>
-  <p>My favorite way to do both is to have somebody walk me through their job twice. Once with the software they use today, and again with what I built for them.</p>
-  <p>I’m working pretty hard to automate everything in between.</p>
-  <p>Those two conversations, though? I’m keeping those.</p>
-  <div class="social"><a href="https://github.com/Mmore35">GitHub ↗</a><a href="https://www.linkedin.com/in/michael~morel/">LinkedIn ↗</a></div>
+  <h2 id="about-name">About</h2>
+  <p>I’m a software engineer in Austin. I like to join a project while we’re still deciding what to build, and stay on it after it ships.</p>
+  <p>I start by having someone walk me through their job with the software they use today. Once I’ve built something, I ask them to do it again with the new version.</p>
+  <p>On my own projects, I use agents to automate as much of the work between those two conversations as I can.</p>
+  <div class="social"><a href="https://github.com/Mmore35" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/michael~morel/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </dialog>
 </div>
 </body>

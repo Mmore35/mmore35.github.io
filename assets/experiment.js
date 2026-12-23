@@ -66,6 +66,8 @@
     const row = document.createElement('li')
     const link = document.createElement('a')
     link.href = source+number
+    link.target='_blank'
+    link.rel='noopener'
     link.textContent = '#'+number+' '+title
     const decision = document.createElement('span')
     row.append(link,decision)
@@ -92,6 +94,8 @@
       const [number,phrase]=policy.example
       const link=document.createElement('a')
       link.href=source+number
+      link.target='_blank'
+      link.rel='noopener'
       link.textContent=phrase
       const [before,after]=policy.text.split(phrase)
       note.replaceChildren(before,link,after)

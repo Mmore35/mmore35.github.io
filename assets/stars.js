@@ -2,7 +2,7 @@
 function createStars(canvas) {
   const ctx = canvas.getContext('2d')
   const {sin,cos,PI,exp,round} = Math
-  let trail=[], bursts=[], lastPoint=null, spacing=0, heart=null, dirty=false
+  let trail=[], bursts=[], bugs=[], lastPoint=null, spacing=0, dirty=false
   let w=0,h=0
   function resize(width,height) {
     const dpr=Math.min(1.5,window.devicePixelRatio||1)
@@ -13,7 +13,7 @@ function createStars(canvas) {
     reset()
   }
   function reset(){
-    trail=[]; bursts=[]; heart=null; lastPoint=null
+    trail=[]; bursts=[]; bugs=[]; lastPoint=null
     ctx.clearRect(0,0,w,h)
     dirty=false
   }
@@ -49,7 +49,7 @@ function createStars(canvas) {
     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()
   }
   function burst(x,y,time) {
-    const colors=['#ffaf77','#94ffdd','#ffaaca','#ffe39a','#afa7ff']
+    const colors=['#a4f8d1','#94ffdd','#ffe39a','#a4f8d1','#afa7ff']
     const count=bursts.length
     const sparks=Array.from({length:38},(_,i)=>({
       delay:i%3*.055,
@@ -86,8 +86,23 @@ function createStars(canvas) {
       else {ctx.fillStyle=p.color;ctx.fillRect(round(a),round(b),2,2)}
     }
   }
+  // A beetle on a 3px grid. The two frames differ in the legs and wings.
+  const beetle=[
+    ['..a...a..','...aaa...','.w.bbb.w.','wwrrdrrww','l.rrdrr.l','.lrkdkrl.','l.rrdrr.l','.l.rdr.l.','....d....'],
+    ['.a.....a.','..aaaaa..','...bbb...','l.rrdrr.l','.wrrdrrw.','lwrkdkrwl','.lrrdrrl.','l..rdr..l','....d....']
+  ]
+  const shades={a:'#e9c9d9',b:'#3b2440',r:'#ff6f61',d:'#7c2b45',k:'#3b1a35',l:'#e9c9d9',w:'#d9ecffb0'}
+  function drawBug({x,y,scale=1,held},now) {
+    const size=3*scale
+    ctx.globalAlpha=1
+    beetle[held?0:Math.floor(now*14)%2].forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c==='.')return
+      ctx.fillStyle=shades[c]
+      ctx.fillRect(round(x+(i-4.5)*size),round(y+(j-4.5)*size),Math.ceil(size),Math.ceil(size))
+    }))
+  }
   function draw(now) {
-    if(!dirty && !trail.length && !bursts.length && !heart)return
+    if(!dirty && !trail.length && !bursts.length && !bugs.length)return
     ctx.clearRect(0,0,w,h)
     while(trail.length && now-trail[0].time>.46)trail.shift()
     if(trail.length){
@@ -113,18 +128,9 @@ function createStars(canvas) {
     }
     bursts=bursts.filter(item=>now-item.time<1.43)
     for(const firework of bursts)drawFirework(firework,now)
-    if(heart) {
-      const age=now-heart.time
-      ctx.globalAlpha=Math.max(0,1-age*age)
-      ctx.fillStyle='#ff96bb'
-      const bitmap=['0110110','1111111','1111111','0111110','0011100','0001000']
-      bitmap.forEach((row,j)=>[...row].forEach((on,i)=>{
-        if(on==='1')ctx.fillRect(round(heart.x)-10+i*3,round(heart.y-age*28)+j*3,3,3)
-      }))
-      if(age>1)heart=null
-    }
+    for(const bug of bugs)drawBug(bug,now)
     ctx.globalAlpha=1
-    dirty=Boolean(trail.length||bursts.length||heart)
+    dirty=Boolean(trail.length||bursts.length||bugs.length)
   }
-  return {resize,draw,add,burst,reset,leave(){lastPoint=null},love(x,y,time){heart={x,y,time}}}
+  return {resize,draw,add,burst,reset,leave(){lastPoint=null},show(list){bugs=list}}
 }

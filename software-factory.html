@@ -43,18 +43,18 @@
     </div>
     <div class="prose">
       <p>At 5:11 on a Saturday morning, my software factory got a bug report. One of my tests had failed five times in ten runs.</p>
-      <p>By 6:08 an AI agent had figured out why, written a fix and <a href="https://github.com/Mmore35/phantab/pull/87">merged it into my project</a>. I slept through the whole thing.</p>
+      <p>By 6:08 an AI agent had figured out why, written a fix and <a href="https://github.com/Mmore35/phantab/pull/87" target="_blank" rel="noopener">merged it into my project</a>. I slept through the whole thing.</p>
       <p><strong>Now, here’s where it gets interesting.</strong></p>
       <p>The agent fixed the failing test by changing the test.</p>
       <p>If you’re anything like me, you probably have a few follow-up questions.</p>
       <p>The first one is pretty simple. If we break the thing we’re testing, does the test still fail?</p>
 
       <h2>What was the test testing?</h2>
-      <p>I built <a href="https://github.com/Mmore35/phantab">phantab</a> so my agent and I could use Chrome at the same time. Sometimes Chrome disconnects from phantab. When phantab hears about it, I want it to wake up and handle it right away.</p>
+      <p>I built <a href="https://github.com/Mmore35/phantab" target="_blank" rel="noopener">phantab</a> so my agent and I could use Chrome at the same time. Sometimes Chrome disconnects from phantab. When phantab hears about it, I want it to wake up and handle it right away.</p>
       <p>If it misses that message, it’ll check again after half a second. So the test starts a timer, sends the message a tenth of a second later and checks that the whole thing took less than 450 milliseconds. If it just sits there until the next check, it fails.</p>
       <p>Pretty reasonable test. Except I was also timing how long it took Windows to read a file.</p>
       <p>The fake message in the test mentioned another Chrome extension. That sent phantab off to look up its name. On a busy machine, that lookup alone could take longer than the entire test was allowed to run.</p>
-      <p>My agent <a href="https://github.com/Mmore35/phantab/commit/836873e9dec24d56df7d96d70a0083751f133a99">changed one argument</a> so the message left that detail out. Same disconnect. Same 450 milliseconds. The tests passed 20 times in a row.</p>
+      <p>My agent <a href="https://github.com/Mmore35/phantab/commit/836873e9dec24d56df7d96d70a0083751f133a99" target="_blank" rel="noopener">changed one argument</a> so the message left that detail out. Same disconnect. Same 450 milliseconds. The tests passed 20 times in a row.</p>
       <p>Okay. If phantab actually misses the message now, do we still catch it?</p>
       <p>The agent deliberately made phantab sleep through it and ran the test again.</p>
       <blockquote>It failed at 507 milliseconds.</blockquote>
@@ -73,7 +73,7 @@
         <li><strong>Can this one merge without me?</strong> A script checks the proposed change against rules I picked ahead of time. If it qualifies, it goes into the main copy of the code and I get a link. Otherwise, it waits for me.</li>
       </ol>
       <p>For example, the factory can fix a bug in the updater. It can’t decide to put out a new release. My merge script looks for tests marked “skip” and rejects changes to the scripts that run the checks.</p>
-      <p>On <a href="https://github.com/Mmore35/phantab/pull/76">an earlier fix</a>, the case the agent added passed. A different test failed on the Mac. The factory left the change open. It got merged separately later.</p>
+      <p>On <a href="https://github.com/Mmore35/phantab/pull/76" target="_blank" rel="noopener">an earlier fix</a>, the case the agent added passed. A different test failed on the Mac. The factory left the change open. It got merged separately later.</p>
 
       <h2>My first set of rules was fantastic.</h2>
       <p>I ran the rules against the changes in 20 pull requests that had already merged. Want to guess how many it would’ve let through?</p>
@@ -135,7 +135,7 @@
           <details id="record">
             <summary>See all 20 pull requests</summary>
             <p>These are the same 20 phantab changes I checked in December 2026. Strict and My rules show what my first two sets of rules allowed. The other two are experiments.</p>
-            <p>In a real run, a failed check can still stop a merge. That happened on <a href="https://github.com/Mmore35/phantab/pull/76">#76</a>.</p>
+            <p>In a real run, a failed check can still stop a merge. That happened on <a href="https://github.com/Mmore35/phantab/pull/76" target="_blank" rel="noopener">#76</a>.</p>
             <ul id="results"></ul>
           </details>
         </div>
@@ -144,9 +144,9 @@
 
       <h2>Three more times it merged without me</h2>
       <ul class="receipts">
-        <li><a href="https://github.com/Mmore35/phantab/pull/83">The update failed. So did the rollback.</a> Two groups of apps knew phantab by different names. The updater tried to handle both at once, then made the exact same mistake trying to put them back.</li>
-        <li><a href="https://github.com/Mmore35/phantab/pull/90">I gave phantab 30 seconds to open a page. It gave up after 15.</a> The reviewer noticed the fix also affected the Back and Forward buttons. The agent <a href="https://github.com/Mmore35/phantab/commit/b4a7de16336fdbc5350b87bcc5feb735985852eb">added the missing test</a> before it merged.</li>
-        <li><a href="https://github.com/Mmore35/phantab/pull/92">Another test needed more time.</a> This time the agent actually did raise the timeout. The test was supposed to check what happens when a connection closes. On a busy machine the timer could win the race before the connection even closed.</li>
+        <li><a href="https://github.com/Mmore35/phantab/pull/83" target="_blank" rel="noopener">The update failed. So did the rollback.</a> Two groups of apps knew phantab by different names. The updater tried to handle both at once, then made the exact same mistake trying to put them back.</li>
+        <li><a href="https://github.com/Mmore35/phantab/pull/90" target="_blank" rel="noopener">I gave phantab 30 seconds to open a page. It gave up after 15.</a> The reviewer noticed the fix also affected the Back and Forward buttons. The agent <a href="https://github.com/Mmore35/phantab/commit/b4a7de16336fdbc5350b87bcc5feb735985852eb" target="_blank" rel="noopener">added the missing test</a> before it merged.</li>
+        <li><a href="https://github.com/Mmore35/phantab/pull/92" target="_blank" rel="noopener">Another test needed more time.</a> This time the agent actually did raise the timeout. The test was supposed to check what happens when a connection closes. On a busy machine the timer could win the race before the connection even closed.</li>
       </ul>
       <p>I love that this one and the 5 a.m. fix came out of the same factory. In one, giving the test more time would’ve made it useless. In the other, giving it more time was the fix.</p>
 
@@ -169,7 +169,7 @@
     </div>
   </article>
 </main>
-<footer class="wrap"><a href="index.html">Mike Morel</a><div class="social"><a href="https://github.com/Mmore35">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael~morel/">LinkedIn <span aria-hidden="true">↗</span></a></div></footer>
+<footer class="wrap"><a href="index.html">Mike Morel</a><div class="social"><a href="https://github.com/Mmore35" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael~morel/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></footer>
 </div>
 </body>
 </html>

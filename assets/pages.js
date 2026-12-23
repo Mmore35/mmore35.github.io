@@ -23,7 +23,7 @@
     view.hidden=true
     view.querySelector('#sound').remove()
     document.body.append(view)
-    const sources=id==='essay'?['guide','experiment']:['landscape','stars','shift']
+    const sources=id==='essay'?['guide','experiment']:['day','landscape','stars','shift']
     await Promise.all(sources.map(name=>new Promise((resolve,reject)=>{
       const tag=document.createElement('script')
       tag.async=false
